@@ -1,0 +1,15 @@
+---
+# Central only speaks TLS; it serves stackrox-certificate for this hostname
+apiVersion: gateway.networking.k8s.io/v1alpha3
+kind: BackendTLSPolicy
+metadata:
+  name: stackrox-backend-tls
+spec:
+  targetRefs:
+    - group: ''
+      kind: Service
+      name: central
+      sectionName: https
+  validation:
+    wellKnownCACertificates: "System"
+    hostname: stackrox.lucadev.de
