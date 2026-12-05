@@ -53,7 +53,7 @@ spec:
             image: &image
               repository: ghcr.io/lucadev/unifios6-on-k8s
               # <uos>-n<network>-<commit>: the plain <uos>-n<network> tag is overwritten by every build
-              tag: 6.0.21-n11.0.99-c3b031b
+              tag: 6.0.24-n11.1.61-35b7932
             command: ["/bin/sh", "-c"]
             args:
               - |
