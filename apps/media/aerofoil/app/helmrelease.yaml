@@ -31,8 +31,7 @@ spec:
           app:
             image:
               repository: docker.io/luketanti/aerofoil
-              # dev build, 2.6.0 has a broken download client test (luketanti/AeroFoil#136), back to semver after 2.6.0
-              tag: sha-253c827@sha256:e6d1b82a40bbca3607a2e4ee54305edbe502d9ca508fcd4fbd684b4d6a796e8e
+              tag: 2.6.2@sha256:b758a56c30e0df3f0db7db40d7fd5179579e84d597bd2b9a9f8a5abfe364efc9
             # run.sh needs root for chown + sudo, start the app directly instead
             command: ["python", "/app/app.py"]
             env:

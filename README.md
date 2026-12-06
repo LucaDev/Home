@@ -101,9 +101,7 @@ apps/
 ├── security
 │   ├── kanidm
 │   ├── kaniop
-│   ├── kguardian
-│   ├── kube-exposure
-│   └── trivy-operator
+│   └── kguardian
 └── storage
     ├── configuration
     ├── forgejo
