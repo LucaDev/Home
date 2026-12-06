@@ -18,9 +18,8 @@ I use k3s as my lightweight Kubernetes distribution for running containerized ap
 > tree -d -L 2 apps/
 apps/
 ├── ai
+│   ├── agentgateway
 │   ├── hermes
-│   ├── litellm
-│   ├── litellm-operator
 │   ├── open-webui
 │   └── searxng
 ├── databases

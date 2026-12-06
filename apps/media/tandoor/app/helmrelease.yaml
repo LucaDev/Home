@@ -37,7 +37,7 @@ spec:
               POSTGRES_DB: tandoor
               POSTGRES_USER: "tandoor"
               # Exact match against the AI Provider URL configured in the UI.
-              AI_ALLOWED_URLS: http://litellm.ai.svc.cluster.local:4000/v1
+              AI_ALLOWED_URLS: http://agentgateway.ai.svc.cluster.local:8080/v1
               ALLOWED_HOSTS: "*"
             envFrom: &envFrom
               - secretRef:

@@ -14,11 +14,11 @@ gateway:
   multiplex_profiles: true
 
 providers:
-  litellm:
-    api: http://litellm.ai.svc.cluster.local:4000/v1
+  agentgateway:
+    api: http://agentgateway.ai.svc.cluster.local:8080/v1
     discover_models: true
-    key_env: LITELLM_API_KEY
-    name: LiteLLM
+    key_env: AGENTGATEWAY_API_KEY
+    name: agentgateway
     transport: chat_completions
 
 security:

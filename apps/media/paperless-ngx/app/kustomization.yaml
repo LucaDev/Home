@@ -10,7 +10,7 @@ resources:
   - ./volsync.yaml
   - ./securitypolicy.yaml
   - ./kanidmoauth2client.yaml
-  - ./litellmvirtualkey.yaml
+  - ./agentgateway-externalsecret.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: paperless

@@ -25,7 +25,7 @@ spec:
               PAPERLESS_AI_LLM_API_KEY:
                 valueFrom:
                   secretKeyRef:
-                    name: paperless-litellm
+                    name: paperless-agentgateway
                     key: key
             envFrom:
               - secretRef:

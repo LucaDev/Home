@@ -6,7 +6,7 @@ namespace: ai
 resources:
   - ./externalsecret.yaml
   - ./kanidmoauth2client.yaml
-  - ./litellmvirtualkey.yaml
+  - ./agentgateway-externalsecret.yaml
   - ./helmrelease.yaml
 components:
   - ../../../../components/volsync/hetzner

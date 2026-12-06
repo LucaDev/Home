@@ -17,7 +17,7 @@ spec:
   dependsOn:
     - name: external-secrets-stores
     - name: kanidm
-    - name: litellm
+    - name: agentgateway
   postBuild:
     substitute:
       APP: *appname

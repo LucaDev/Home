@@ -29,7 +29,7 @@ spec:
         containers:
           app:
             image:
-              # Slim variant: no bundled embedding/whisper models; embeddings go through LiteLLM.
+              # Slim variant: no bundled embedding/whisper models; embeddings go through agentgateway.
               repository: ghcr.io/open-webui/open-webui
               tag: v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f
             env:
@@ -46,20 +46,20 @@ spec:
               # to the DB and later changes here are ignored. Admin UI edits to these
               # settings do not survive a restart.
               ENABLE_PERSISTENT_CONFIG: "false"
-              # LiteLLM is the only model backend.
+              # agentgateway is the only model backend.
               ENABLE_OLLAMA_API: "false"
               ENABLE_OPENAI_API: "true"
-              OPENAI_API_BASE_URL: &litellm http://litellm.ai.svc.cluster.local:4000/v1
-              OPENAI_API_KEY: &litellmKey
+              OPENAI_API_BASE_URL: &agentgateway http://agentgateway.ai.svc.cluster.local:8080/v1
+              OPENAI_API_KEY: &agentgatewayKey
                 valueFrom:
                   secretKeyRef:
-                    name: open-webui-litellm
+                    name: open-webui-agentgateway
                     key: key
-              # RAG embeddings via LiteLLM (the slim image ships no local model).
+              # RAG embeddings via agentgateway (the slim image ships no local model).
               RAG_EMBEDDING_ENGINE: openai
               RAG_EMBEDDING_MODEL: openrouter/qwen3-embedding-8b
-              RAG_OPENAI_API_BASE_URL: *litellm
-              RAG_OPENAI_API_KEY: *litellmKey
+              RAG_OPENAI_API_BASE_URL: *agentgateway
+              RAG_OPENAI_API_KEY: *agentgatewayKey
               # Web search via the in-cluster SearXNG; allowed by its searxng-ingress-ai NetworkPolicy.
               ENABLE_WEB_SEARCH: "true"
               WEB_SEARCH_ENGINE: searxng

@@ -105,7 +105,6 @@ spec:
               HERMES_WRITE_SAFE_ROOT: /opt/data
               HOME: /opt/data
               PATH: /opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/opt/hermes/.venv/bin:/opt/hermes/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-              LITELLM_BASE_URL: "http://litellm.ai.svc.cluster.local:4000/v1"
               # In-cluster SearXNG for web_search; allowed by its searxng-ingress-ai NetworkPolicy.
               SEARXNG_URL: "http://searxng.ai.svc.cluster.local:8080"
               EXTRACT_BACKEND: exa
@@ -192,13 +191,13 @@ spec:
               - path: /etc/hermes
                 readOnly: true
       # Read by each profile's secrets.command helper.
-      litellm-token:
+      agentgateway-token:
         type: secret
-        name: hermes-litellm
+        name: hermes-agentgateway
         advancedMounts:
           hermes:
             app:
-              - path: /mnt/secrets/litellm
+              - path: /mnt/secrets/agentgateway
                 readOnly: true
       mise:
         type: image

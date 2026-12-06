@@ -16,7 +16,7 @@ spec:
   wait: false # no flux ks dependents
   dependsOn:
     - name: external-secrets-stores
-    - name: litellm
+    - name: agentgateway
   postBuild:
     substitute:
       APP: *appname

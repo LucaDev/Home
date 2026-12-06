@@ -6,7 +6,7 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./kanidmoauth2client.yaml
-  - ./litellmvirtualkey.yaml
+  - ./agentgateway-externalsecret.yaml
   - ./secretstore.yaml
 components:
   - ../../../../components/volsync/hetzner

@@ -1,0 +1,58 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: grafana-mcp
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template-4
+    namespace: flux-system
+  # Runs next to Grafana (token Secret is namespaced), routed by agentgateway in ai.
+  values:
+    controllers:
+      grafana-mcp:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: docker.io/grafana/mcp-grafana
+              tag: 2.5.0@sha256:fcdba8b0cbab05b26699f4d22747d44616da3e5258fb4d8a47342d73fdd95ebd
+            args:
+              - --transport=streamable-http
+              - --address=0.0.0.0:8000
+              - --disable-write
+              - --allowed-hosts=localhost:8000,127.0.0.1:8000,grafana-mcp.monitoring.svc.cluster.local:8000,grafana-mcp.monitoring:8000,grafana-mcp:8000
+            env:
+              GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE: /var/run/secrets/grafana/token
+              GRAFANA_URL: http://grafana-service.monitoring.svc.cluster.local:3000
+              GRAFANA_USAGE_STATS: disabled
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+
+    service:
+      app:
+        ports:
+          http:
+            port: 8000
+
+    persistence:
+      grafana-token:
+        type: secret
+        name: grafana-mcp-token
+        globalMounts:
+          - path: /var/run/secrets/grafana
+            readOnly: true

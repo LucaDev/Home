@@ -8,6 +8,6 @@ resources:
   - ./external-secret.yaml
   - ./securitypolicy.yaml
   - ./kanidmoauth2client.yaml
-  - ./litellmvirtualkey.yaml
+  - ./agentgateway-externalsecret.yaml
 components:
   - ../../../../components/volsync/hetzner_ext

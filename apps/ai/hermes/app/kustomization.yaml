@@ -6,8 +6,7 @@ namespace: ai
 resources:
   - ./externalsecret.yaml
   - ./kanidmoauth2client.yaml
-  - ./litellmteam.yaml
-  - ./litellmvirtualkey.yaml
+  - ./agentgateway-externalsecret.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   - name: hermes-config
