@@ -25,7 +25,8 @@ spec:
               - --transport=streamable-http
               - --address=0.0.0.0:8000
               - --disable-write
-              - --allowed-hosts=localhost:8000,127.0.0.1:8000,grafana-mcp.monitoring.svc.cluster.local:8000,grafana-mcp.monitoring:8000,grafana-mcp:8000
+              # agentgateway sends the Host header without the port.
+              - --allowed-hosts=localhost:8000,127.0.0.1:8000,grafana-mcp.monitoring.svc.cluster.local,grafana-mcp.monitoring.svc.cluster.local:8000,grafana-mcp.monitoring:8000,grafana-mcp:8000
             env:
               GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE: /var/run/secrets/grafana/token
               GRAFANA_URL: http://grafana-service.monitoring.svc.cluster.local:3000
