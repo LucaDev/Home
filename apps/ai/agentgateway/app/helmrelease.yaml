@@ -233,128 +233,66 @@ spec:
                   - model: openrouter/claude-haiku-5.5
                     priority: 1
 
-      # One route per MCP server: http://agentgateway.ai.svc.cluster.local:8081/mcp/<name>
-      routes:
-        - name: mcp-context7
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/context7
-          backends:
-            - mcp:
-                targets:
-                  - name: context7
-                    mcp:
-                      host: https://mcp.context7.com/mcp
-                    policies:
-                      backendAuth:
-                        key: ${CONTEXT7_API_KEY}
-          policies: &mcpPolicies
-            urlRewrite:
-              path:
-                prefix: /mcp
-            # Only Hermes uses MCP.
-            apiKey:
-              mode: strict
-              keys:
-                - key: ${HERMES_API_KEY}
-                  metadata:
-                    client: hermes
-        - name: mcp-esphome
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/esphome
-          backends:
-            - mcp:
-                targets:
-                  # ESPHome Device Builder's built-in MCP endpoint; cluster-internal,
-                  # so the Envoy OIDC policy on esphome.lucadev.de does not apply.
-                  - name: esphome
-                    mcp:
-                      host: http://esphome.home-automation.svc.cluster.local:6052/api/mcp
-          policies: *mcpPolicies
-        - name: mcp-flux
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/flux
-          backends:
-            - mcp:
-                targets:
-                  - name: flux
-                    mcp:
-                      host: http://flux-mcp.ai.svc.cluster.local:8000/mcp
-          policies: *mcpPolicies
-        - name: mcp-grafana
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/grafana
-          backends:
-            - mcp:
-                targets:
-                  - name: grafana
-                    mcp:
-                      host: http://grafana-mcp.monitoring.svc.cluster.local:8000/mcp
-          policies: *mcpPolicies
-        - name: mcp-home-assistant
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/home-assistant
-          backends:
-            - mcp:
-                targets:
-                  - name: home-assistant
-                    mcp:
-                      host: http://home-assistant-mcp.ai.svc.cluster.local:8086/mcp
-          policies: *mcpPolicies
-        - name: mcp-kubectl
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/kubectl
-          backends:
-            - mcp:
-                targets:
-                  - name: kubectl
-                    mcp:
-                      host: http://kubectl-mcp.ai.svc.cluster.local:8000/mcp
-          policies: *mcpPolicies
-        - name: mcp-kubesearch
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/kubesearch
-          backends:
-            - mcp:
-                targets:
-                  - name: kubesearch
-                    mcp:
-                      host: http://kubesearch-mcp.ai.svc.cluster.local:3000/mcp
-          policies: *mcpPolicies
-        - name: mcp-mikrotik
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/mikrotik
-          backends:
-            - mcp:
-                targets:
-                  - name: mikrotik
-                    mcp:
-                      host: http://mikrotik-mcp.ai.svc.cluster.local:8000/mcp
-          policies: *mcpPolicies
-        - name: mcp-unifi-network
-          gateways: [mcp]
-          matches:
-            - path:
-                pathPrefix: /mcp/unifi-network
-          backends:
-            - mcp:
-                targets:
-                  - name: unifi-network
-                    mcp:
-                      host: http://unifi-network-mcp.ai.svc.cluster.local:3000/mcp
-          policies: *mcpPolicies
+      # One endpoint per MCP server: http://agentgateway.ai.svc.cluster.local:8081/mcp/<name>
+      mcp:
+        gateways:
+          - mcp
+        # Applies to every endpoint. Only Hermes uses MCP.
+        policies:
+          apiKey:
+            mode: strict
+            keys:
+              - key: ${HERMES_API_KEY}
+                metadata:
+                  client: hermes
+        endpoints:
+          - path: /mcp/context7
+            targets:
+              - name: context7
+                mcp:
+                  host: https://mcp.context7.com/mcp
+                policies:
+                  backendAuth:
+                    key: ${CONTEXT7_API_KEY}
+          - path: /mcp/esphome
+            targets:
+              # ESPHome Device Builder's built-in MCP endpoint; cluster-internal,
+              # so the Envoy OIDC policy on esphome.lucadev.de does not apply.
+              - name: esphome
+                mcp:
+                  host: http://esphome.home-automation.svc.cluster.local:6052/api/mcp
+          - path: /mcp/flux
+            targets:
+              - name: flux
+                mcp:
+                  host: http://flux-mcp.ai.svc.cluster.local:8000/mcp
+          - path: /mcp/grafana
+            targets:
+              - name: grafana
+                mcp:
+                  host: http://grafana-mcp.monitoring.svc.cluster.local:8000/mcp
+          - path: /mcp/home-assistant
+            targets:
+              - name: home-assistant
+                mcp:
+                  host: http://home-assistant-mcp.ai.svc.cluster.local:8086/mcp
+          - path: /mcp/kubectl
+            targets:
+              - name: kubectl
+                mcp:
+                  host: http://kubectl-mcp.ai.svc.cluster.local:8000/mcp
+          - path: /mcp/kubesearch
+            targets:
+              - name: kubesearch
+                mcp:
+                  host: http://kubesearch-mcp.ai.svc.cluster.local:3000/mcp
+          - path: /mcp/mikrotik
+            targets:
+              - name: mikrotik
+                mcp:
+                  host: http://mikrotik-mcp.ai.svc.cluster.local:8000/mcp
+          - path: /mcp/unifi-network
+            targets:
+              - name: unifi-network
+                mcp:
+                  host: http://unifi-network-mcp.ai.svc.cluster.local:3000/mcp
