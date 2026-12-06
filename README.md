@@ -104,9 +104,6 @@ apps/
 │   ├── kguardian
 │   ├── kube-exposure
 │   └── trivy-operator
-├── stackrox
-│   ├── stackrox
-│   └── stackrox-operator
 └── storage
     ├── configuration
     ├── forgejo
