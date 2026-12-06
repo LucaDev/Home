@@ -27,6 +27,11 @@
       "--service-cidr=10.43.0.0/16,fd00:43::/112"
       "--nonroot-devices"
       "--kube-controller-manager-arg=controllers=*,-node-ipam-controller"
+      # TLS 1.3 only on all k8s listeners (Go >= 1.24 negotiates X25519MLKEM768 by default)
+      "--kube-apiserver-arg=tls-min-version=VersionTLS13"
+      "--kube-controller-manager-arg=tls-min-version=VersionTLS13"
+      "--kube-scheduler-arg=tls-min-version=VersionTLS13"
+      "--kubelet-arg=tls-min-version=VersionTLS13"
     ];
   };
 

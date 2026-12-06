@@ -14,7 +14,7 @@ spec:
   duration: 160h
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   usages:
     - digital signature
