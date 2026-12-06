@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: ttl.sh/ddc71e1d-65c6-4f42-a1fc-0721576888d8
-              tag: 1h
+              digest: sha256:0e8785c2f69e4e2426a4b2d18bcbf1cf7bf9438f6c7826bff22548a3dcfedbd2
             ports:
               - name: http
                 containerPort: 9093

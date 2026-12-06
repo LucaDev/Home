@@ -17,7 +17,10 @@ spec:
   postRenderers:
     - kustomize:
         patches:
-          - patch: |-
+          - target:
+              kind: Deployment
+              name: agentgateway
+            patch: |-
               apiVersion: apps/v1
               kind: Deployment
               metadata:
