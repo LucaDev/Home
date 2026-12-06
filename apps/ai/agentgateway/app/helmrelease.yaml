@@ -73,6 +73,11 @@ spec:
             port: 8081
             targetPort: 8081
             protocol: TCP
+          # Exposed as agentgateway.lucadev.de (httproute.yaml).
+          - name: ui
+            port: 8082
+            targetPort: 8082
+            protocol: TCP
     # PodMonitor on the stats port (15020).
     monitoring:
       enabled: true
@@ -92,6 +97,17 @@ spec:
           port: 8080
         mcp:
           port: 8081
+        ui:
+          port: 8082
+
+      # Read-only view: the config comes from this file (mode: readonly), so
+      # changes saved in the UI fail. The Kanidm login sits in front of it in
+      # Envoy (securitypolicy.yaml), not in ui.policies.oidc: agentgateway exits
+      # at startup when OIDC discovery fails, which would tie LLM and MCP
+      # availability to Kanidm. networkpolicy.yaml limits this port to Envoy.
+      ui:
+        gateways:
+          - ui
 
       llm:
         gateways:

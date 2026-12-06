@@ -1,0 +1,24 @@
+---
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmOAuth2Client
+metadata:
+  name: agentgateway
+spec:
+  kanidmRef:
+    name: kanidm
+    namespace: security
+  displayname: "agentgateway"
+  origin: "https://agentgateway.lucadev.de/"
+  image:
+    url: "https://raw.githubusercontent.com/agentgateway/website/refs/heads/main/static/favicon.svg"
+  redirectUrl:
+    - "https://agentgateway.lucadev.de/oidc/callback"
+  scopeMap:
+    - group: admins
+      scopes: [email, openid, profile]
+  preferShortUsername: true
+  disableConsentPrompt: true
+  # Envoy's SecurityPolicy reads the client secret from this key.
+  secretKeyAliases:
+    clientSecret:
+      - client-secret

@@ -5,6 +5,10 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./externalsecret.yaml
+  - ./kanidmoauth2client.yaml
   - ./ocirepository.yaml
   - ./helmrelease.yaml
+  - ./networkpolicy.yaml
+  - ./securitypolicy.yaml
+  - ./httproute.yaml
   - ./mcp-servers/
