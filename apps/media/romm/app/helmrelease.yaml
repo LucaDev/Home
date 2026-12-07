@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: rommapp/romm
-              tag: 5.5.0-slim
+              tag: 5.5.1-slim
             env:
               OIDC_CLIENT_SECRET:
                 valueFrom:
