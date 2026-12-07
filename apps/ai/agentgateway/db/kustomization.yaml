@@ -1,0 +1,9 @@
+---
+# Role secret and Database CR live next to shared-pg (role: apps/databases/shared-pg)
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./externalsecret.yaml
+  - ./rbac.yaml
+  - ./database.yaml

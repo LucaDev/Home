@@ -1,0 +1,29 @@
+---
+# Lets the SecretStore in ai (../app/secretstore.yaml) read the role password, and nothing else
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: agentgateway-pg-secret-reader
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get"]
+    resourceNames:
+      - agentgateway-pg
+  # ESO validates the store with a SelfSubjectRulesReview
+  - apiGroups: ["authorization.k8s.io"]
+    resources: ["selfsubjectrulesreviews"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: agentgateway-pg-secret-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: agentgateway-pg-secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: agentgateway-pg-secret-reader
+    namespace: ai

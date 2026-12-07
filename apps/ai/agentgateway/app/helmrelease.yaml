@@ -61,6 +61,18 @@ spec:
       - name: TANDOOR_API_KEY
         valueFrom:
           secretKeyRef: {name: agentgateway-secret, key: TANDOOR_API_KEY}
+      - name: PG_PASSWORD
+        valueFrom:
+          secretKeyRef: {name: agentgateway-secret, key: PG_PASSWORD}
+    # Writable home for the downloaded cost catalog (config.modelCatalog). The
+    # ConfigMap mount is read-only. Lost on restart; the built-in catalog
+    # applies until the next refresh.
+    extraVolumes:
+      - name: model-catalog
+        emptyDir: {}
+    extraVolumeMounts:
+      - name: model-catalog
+        mountPath: /catalog
     gateway:
       service:
         type: ClusterIP
@@ -92,6 +104,18 @@ spec:
         adminAddr: "off"
         statsAddr: 0.0.0.0:15020
         readinessAddr: 0.0.0.0:15021
+        # Request log (tokens, cost, user, model; no prompts or completions)
+        # behind LLM > Analytics in the UI. Only the log goes to Postgres: the
+        # config stays in this file, since mode: readonly leaves config.storage
+        # on the ConfigMap. agentgateway exits at startup if the database is
+        # unreachable.
+        logging:
+          database:
+            url: postgres://agentgateway:${PG_PASSWORD}@shared-pg-rw.databases.svc.cluster.local:5432/agentgateway?sslmode=require
+        # "Refresh base costs" on the LLM Costs page downloads the official
+        # catalog into the first file source. A missing file is skipped.
+        modelCatalog:
+          - file: /catalog/base-costs.json
       gateways:
         llm:
           port: 8080
@@ -101,7 +125,9 @@ spec:
           port: 8082
 
       # Read-only view: the config comes from this file (mode: readonly), so
-      # changes saved in the UI fail. The Kanidm login sits in front of it in
+      # config changes saved in the UI fail. Analytics are read from the request
+      # log (config.logging.database); spend is grouped by the user key metadata
+      # (apiKey.user). The Kanidm login sits in front of it in
       # Envoy (securitypolicy.yaml), not in ui.policies.oidc: agentgateway exits
       # at startup when OIDC discovery fails, which would tie LLM and MCP
       # availability to Kanidm. networkpolicy.yaml limits this port to Envoy.
@@ -119,19 +145,19 @@ spec:
             keys:
               - key: ${HERMES_API_KEY}
                 metadata:
-                  client: hermes
+                  user: hermes
               - key: ${HOMEASSISTANT_API_KEY}
                 metadata:
-                  client: homeassistant
+                  user: homeassistant
               - key: ${N8N_API_KEY}
                 metadata:
-                  client: n8n
+                  user: n8n
               - key: ${OPEN_WEBUI_API_KEY}
                 metadata:
-                  client: open-webui
+                  user: open-webui
               - key: ${PAPERLESS_API_KEY}
                 metadata:
-                  client: paperless
+                  user: paperless
                 # Must match PAPERLESS_AI_LLM_MODEL / PAPERLESS_AI_LLM_EMBEDDING_MODEL.
                 # The DeepSeek fallback is not listed: only the requested
                 # (virtual) model is checked.
@@ -140,10 +166,10 @@ spec:
                   - openrouter/qwen3-embedding-8b
               - key: ${SILO_API_KEY}
                 metadata:
-                  client: silo
+                  user: silo
               - key: ${TANDOOR_API_KEY}
                 metadata:
-                  client: tandoor
+                  user: tandoor
           # Retries also let a request re-select a target after the failing
           # one got evicted from a failover group (see virtualModels).
           retry:
@@ -244,7 +270,7 @@ spec:
             keys:
               - key: ${HERMES_API_KEY}
                 metadata:
-                  client: hermes
+                  user: hermes
         endpoints:
           - path: /mcp/context7
             targets:

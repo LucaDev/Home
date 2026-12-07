@@ -1,0 +1,13 @@
+---
+# Request log behind the UI's LLM analytics (config.logging.database). The
+# gateway config itself stays in the ConfigMap.
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: agentgateway
+spec:
+  cluster:
+    name: shared-pg
+  name: agentgateway
+  owner: agentgateway
