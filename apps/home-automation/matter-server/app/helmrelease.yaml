@@ -12,6 +12,9 @@ spec:
     namespace: flux-system
 
   values:
+    global:
+      createDefaultServiceAccount: false
+
     # matter needs the LAN's IPv6 link-local multicast and the RA routes to the thread network
     defaultPodOptions:
       hostNetwork: true
