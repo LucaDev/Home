@@ -16,6 +16,9 @@ spec:
     - name: immich-server
 
   values:
+    global:
+      createDefaultServiceAccount: false
+
     controllers:
       immich-machine-learning:
         strategy: RollingUpdate

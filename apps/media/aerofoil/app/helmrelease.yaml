@@ -12,6 +12,9 @@ spec:
     namespace: flux-system
 
   values:
+    global:
+      createDefaultServiceAccount: false
+
     controllers:
       aerofoil:
         strategy: Recreate

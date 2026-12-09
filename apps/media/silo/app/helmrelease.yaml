@@ -11,6 +11,9 @@ spec:
     namespace: flux-system
   interval: 1h
   values:
+    global:
+      createDefaultServiceAccount: false
+
     controllers:
       silo:
         strategy: Recreate

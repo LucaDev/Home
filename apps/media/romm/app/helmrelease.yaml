@@ -11,6 +11,9 @@ spec:
     name: app-template-4
     namespace: flux-system
   values:
+    global:
+      createDefaultServiceAccount: false
+
     controllers:
       romm:
         replicas: 0
