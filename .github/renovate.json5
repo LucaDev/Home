@@ -103,6 +103,12 @@
       matchDatasources: ["docker"],
       versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-[0-9a-f]+)?$",
     },
+    {
+      description: "Silo uses a single incrementing build number as tag (build-3384); treat it as the major version",
+      matchPackageNames: ["ghcr.io/silo-server/silo-server"],
+      matchDatasources: ["docker"],
+      versioning: "regex:^build-(?<major>\\d+)$",
+    },
   ],
   customManagers: [
     {
