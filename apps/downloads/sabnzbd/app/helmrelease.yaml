@@ -42,6 +42,7 @@ spec:
                 sabnzbd.downloads.svc.cluster,
                 sabnzbd.downloads.svc.cluster.local,
                 sabnzbd.lucadev.de
+              SABNZBD__VERIFY_XFF_HEADER: "1"
               SABNZBD__API_KEY:
                 valueFrom:
                   secretKeyRef:
