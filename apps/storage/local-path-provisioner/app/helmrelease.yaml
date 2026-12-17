@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: rancher/local-path-provisioner
-              tag: v0.0.38
+              tag: v0.0.39
             command:
               - local-path-provisioner
               - start
