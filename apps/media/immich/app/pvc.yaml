@@ -10,3 +10,15 @@ spec:
   resources:
     requests:
       storage: 50Gi # Size does not matter
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: immich-server-cache
+spec:
+  storageClassName: ssd-singlereplica
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi

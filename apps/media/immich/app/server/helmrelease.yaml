@@ -91,6 +91,11 @@ spec:
         existingClaim: immich-data
         globalMounts:
           - path: *mediaLocation
+      cache:
+        type: persistentVolumeClaim
+        existingClaim: immich-server-cache
+        globalMounts:
+          - path: /cache
 
     route:
       app:
