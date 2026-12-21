@@ -206,6 +206,16 @@ spec:
             params:
               model: qwen/qwen3.7-flash
               apiKey: ${OPENROUTER_API_KEY}
+          - name: openrouter/mistral-5-flash
+            provider: openrouter
+            params:
+              model: mistralai/mistral-5-flash
+              apiKey: ${OPENROUTER_API_KEY}
+          - name: openrouter/mistral-5-nano
+            provider: openrouter
+            params:
+              model: mistralai/mistral-5-nano
+              apiKey: ${OPENROUTER_API_KEY}
           # OpenRouter generates images through chat completions, not
           # /v1/images/generations, so the image models are chat models that
           # ask for image output unless the client sets modalities itself.
