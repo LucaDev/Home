@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: docker.io/wgportal/wg-portal
-              tag: v2.3.1@sha256:6f9d929c326caba36a3b483c410cb8c3fb633a6bb32499e816829ac0596fc274
+              tag: v2.4.0@sha256:b5f636d4eb8c4fb5e5d37f53ac5d582fdc8cb100fa714758b16062a7b1708f5a
             env:
               TZ: Europe/Berlin
               WGPORTAL_OIDC_CLIENT_SECRET:
