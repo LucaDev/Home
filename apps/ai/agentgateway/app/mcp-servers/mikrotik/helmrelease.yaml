@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/wiresage/mikrotik-mcp
-              tag: 0.41.1@sha256:3f877617dadaaf0182eac828460692d2a2c6410508b0983fecbeb28d4a4aad0f
+              tag: 0.43.0@sha256:fa088c0657babf2f0c5ac4ca134bbac4912114f3abb1f4cc135e57ceb5e8daec
             env:
               # agentgateway sends the Host header without the port.
               MIKROTIK_MCP__ALLOWED_HOSTS: mikrotik-mcp.ai.svc.cluster.local,mikrotik-mcp.ai.svc.cluster.local:*,mikrotik-mcp:*
