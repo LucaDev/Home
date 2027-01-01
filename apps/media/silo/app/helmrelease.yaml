@@ -66,15 +66,13 @@ spec:
                     path: /api/v1/ready
                     port: 8080
                   failureThreshold: 6
-            securityContext:
-              privileged: true
             resources:
               requests:
                 cpu: 200m
                 memory: 512Mi
               limits:
                 memory: 8Gi
-                amd.com/gpu: 0
+                devic.es/dri: 1
 
     service:
       app:
@@ -92,11 +90,6 @@ spec:
         globalMounts:
           - path: /config/silo
             subPath: silo
-      dri:
-        type: hostPath
-        hostPath: /dev/dri
-        globalMounts:
-          - path: /dev/dri
       media:
         type: hostPath
         hostPath: /mnt/data/hdd/single/media

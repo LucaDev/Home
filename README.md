@@ -49,8 +49,8 @@ apps/
 │   ├── whisper
 │   └── zigbee2mqtt
 ├── kube-system
-│   ├── amd-k8s-plugin
 │   ├── cilium
+│   ├── generic-device-plugin
 │   ├── hermes-agent
 │   └── reloader
 ├── media

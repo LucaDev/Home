@@ -39,10 +39,8 @@ spec:
               requests:
                 memory: 2048Mi
               limits:
-                amd.com/gpu: 0
+                devic.es/dri: 1
                 memory: 5Gi
-            securityContext:
-              privileged: true
         pod:
           securityContext:
             supplementalGroups:
@@ -113,11 +111,6 @@ spec:
         sizeLimit: 512Mi
         globalMounts:
           - path: /dev/shm
-      dri:
-        type: hostPath
-        hostPath: /dev/dri
-        globalMounts:
-          - path: /dev/dri
 
     route:
       app:

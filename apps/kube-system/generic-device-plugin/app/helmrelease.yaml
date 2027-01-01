@@ -3,7 +3,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: amd-device-plugin
+  name: generic-device-plugin
   namespace: kube-system
 spec:
   interval: 1h
@@ -13,25 +13,29 @@ spec:
     namespace: flux-system
   values:
     defaultPodOptions:
+      automountServiceAccountToken: false
       tolerations:
         - key: CriticalAddonsOnly
           operator: Exists
       priorityClassName: system-node-critical
     controllers:
-      amd-device-plugin:
+      generic-device-plugin:
         type: daemonset
         containers:
           app:
             image:
-              repository: docker.io/rocm/k8s-device-plugin
-              tag: 1.31.0.12@sha256:6437c74f6566e5d11c20c42369fca7194315943aea91f7bd6c98de1b19caf117
-            workingDir: /root
-            command:
-              - "./k8s-device-plugin"
+              repository: ghcr.io/squat/generic-device-plugin
+              tag: 0.3.0@sha256:6c3365006b4319e95ee76fd3bf0fab3230262843d4b6643575533b407756c598
             args:
-              - "-logtostderr=true"
-              - "-stderrthreshold=INFO"
-              - "-v=5"
+              # devic.es/dri: the GPU, shared by up to 10 pods
+              - --device
+              - |
+                name: dri
+                groups:
+                  - count: 10
+                    paths:
+                      - path: /dev/dri/renderD*
+                      - path: /dev/dri/card*
             resources:
               requests:
                 cpu: 10m
@@ -40,16 +44,18 @@ spec:
                 memory: 100Mi
             securityContext:
               allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop:
                   - "ALL"
+              seccompProfile:
+                type: RuntimeDefault
     persistence:
-      sys:
+      dev:
         type: hostPath
-        hostPath: /sys
+        hostPath: /dev
+        globalMounts:
+          - readOnly: true
       device-plugins:
         type: hostPath
         hostPath: /var/lib/kubelet/device-plugins
-      health:
-        type: hostPath
-        hostPath: /var/lib/amd-metrics-exporter/

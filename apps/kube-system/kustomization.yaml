@@ -5,5 +5,5 @@ kind: Kustomization
 resources:
   - ./hermes-agent/ks.yaml
   - ./reloader/ks.yaml
-  - ./amd-k8s-plugin/ks.yaml
+  - ./generic-device-plugin/ks.yaml
   - ./cilium/ks.yaml
