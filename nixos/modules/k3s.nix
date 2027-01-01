@@ -6,7 +6,7 @@
 }:
 
 {
-#  systemd.tmpfiles.rules = [ "L+ /var/lib/rancher/k3s - - - - /mnt/data/ssd/dual/k3s" ];
+  #  systemd.tmpfiles.rules = [ "L+ /var/lib/rancher/k3s - - - - /mnt/data/ssd/dual/k3s" ];
 
   services.k3s = {
     enable = true;
@@ -15,7 +15,7 @@
       shutdownGracePeriod = "3m";
     };
     extraFlags = [
-#      "--data-dir /mnt/data/ssd/dual/k3s"
+      #      "--data-dir /mnt/data/ssd/dual/k3s"
       "--flannel-backend=none"
       "--disable-network-policy"
       "--disable-kube-proxy"
@@ -38,6 +38,19 @@
   systemd.services.k3s = {
     requires = [ "mnt-data.mount" ];
     after = [ "mnt-data.mount" ];
+  };
+
+  # Shutdown and boot leave hundreds of rejected pods behind (kubelet shutting down, device
+  # plugins not registered yet). Clear them once per boot, after the cluster has settled.
+  systemd.services.k3s-cleanup-failed-pods = {
+    description = "Delete failed pods left over from the reboot";
+    after = [ "k3s.service" ];
+    serviceConfig.Type = "oneshot";
+    script = "${config.services.k3s.package}/bin/k3s kubectl delete pods --all-namespaces --field-selector=status.phase=Failed";
+  };
+  systemd.timers.k3s-cleanup-failed-pods = {
+    wantedBy = [ "timers.target" ];
+    timerConfig.OnBootSec = "10m";
   };
 
   # runc-systemd for rw cgroup
