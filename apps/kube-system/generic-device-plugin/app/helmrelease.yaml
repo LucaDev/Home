@@ -51,9 +51,10 @@ spec:
               seccompProfile:
                 type: RuntimeDefault
     persistence:
-      dev:
+      # only /dev/dri: a read-only mount of all of /dev keeps the container from starting
+      dri:
         type: hostPath
-        hostPath: /dev
+        hostPath: /dev/dri
         globalMounts:
           - readOnly: true
       device-plugins:
